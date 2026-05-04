@@ -1,3 +1,5 @@
+// minor update: re-run full CI flow
+
 import { test } from '@playwright/test';
 import { ButtonsPage } from '../pages/ButtonsPage';
 
