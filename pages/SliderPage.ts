@@ -1,13 +1,12 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class SliderPage extends BasePage {
   // Locators
   private slider: Locator;
   private valueBox: Locator;
 
-  readonly url = URLS.SLIDER;
+  readonly url = 'https://demoqa.com/slider';
 
   constructor(page: Page) {
     super(page);
@@ -31,6 +30,3 @@ export class SliderPage extends BasePage {
     await expect(this.valueBox).toHaveValue(value);
   }
 }
-
-
-

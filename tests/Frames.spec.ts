@@ -19,6 +19,6 @@ test('Frames', async ({ page }) => {
   // =========================
   await framesPage.verifyFrame2Content();
 
-  
+ 
 
 });

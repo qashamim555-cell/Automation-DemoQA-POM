@@ -1,6 +1,5 @@
 import { test } from '@playwright/test';
 import { TextBoxPage } from '../pages/TextBoxPage';
-import { textBoxTestData } from '../test-data/textBoxData';
 
 // =====================
 // DemoQA - Text Box Test
@@ -12,25 +11,26 @@ test('textbox complete', async ({ page }) => {
   await textBoxPage.navigateTo();
 
   // Step 2: fill Full Name
-  await textBoxPage.fillUserName(textBoxTestData.name);
+  await textBoxPage.fillUserName('Shamim');
 
   // Step 3: fill Email
-  await textBoxPage.fillEmail(textBoxTestData.email);
+  await textBoxPage.fillEmail('test@mail.com');
 
   // Step 4: fill Current Address
-  await textBoxPage.fillCurrentAddress(textBoxTestData.currentAddress);
+  await textBoxPage.fillCurrentAddress('Dhaka');
 
   // Step 5: fill Permanent Address
-  await textBoxPage.fillPermanentAddress(textBoxTestData.permanentAddress);
+  await textBoxPage.fillPermanentAddress('Bangladesh');
 
   // Step 6-7: scroll to Submit button and click Submit
   await textBoxPage.submitForm();
 
   // Step 8: verify Name output
-  await textBoxPage.verifyNameOutput(textBoxTestData.name);
+  await textBoxPage.verifyNameOutput('Shamim');
 
   // Step 9: verify Email output
-  await textBoxPage.verifyEmailOutput(textBoxTestData.email);
+  await textBoxPage.verifyEmailOutput('test@mail.com');
 
   
+
 });

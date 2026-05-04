@@ -9,12 +9,12 @@ test('Progress Bar', async ({ page }) => {
   // Start
   await progressPage.clickStart();
 
-  // Wait until complete
+  // ✅ Increase timeout (important)
   await progressPage.verifyProgressComplete();
 
   // Reset
   await progressPage.clickReset();
 
-  // Verify reset
   await progressPage.verifyProgressReset();
+
 });

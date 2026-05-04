@@ -4,10 +4,11 @@ import { ButtonsPage } from '../pages/ButtonsPage';
 // =====================
 // DemoQA - Buttons Test
 // =====================
-test('buttons (double + right click)', async ({ page }) => {
+test('buttons (double + right click + single click)', async ({ page }) => {
+
   const buttonsPage = new ButtonsPage(page);
 
-  // open page
+  // Open page
   await buttonsPage.navigateTo();
 
   // ---------------------
@@ -23,10 +24,9 @@ test('buttons (double + right click)', async ({ page }) => {
   await buttonsPage.verifyRightClickMessage();
 
   // ---------------------
-  // Single Click 
+  // Single Click
   // ---------------------
   await buttonsPage.singleClick();
   await buttonsPage.verifySingleClickMessage();
 
-  
 });

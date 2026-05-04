@@ -1,6 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class WebTablesPage extends BasePage {
   // Locators
@@ -15,7 +14,7 @@ export class WebTablesPage extends BasePage {
   private editBtn: Locator;
   private deleteBtn: Locator;
 
-  readonly url = URLS.WEB_TABLES;
+  readonly url = 'https://demoqa.com/webtables';
 
   constructor(page: Page) {
     super(page);
@@ -68,6 +67,3 @@ export class WebTablesPage extends BasePage {
     await this.deleteBtn.click();
   }
 }
-
-
-

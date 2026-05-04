@@ -1,9 +1,8 @@
 import { Locator, Page, expect, Dialog } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class AlertsPage extends BasePage {
-  readonly url = URLS.ALERTS;
+  readonly url = 'https://demoqa.com/alerts';
 
   constructor(page: Page) {
     super(page);
@@ -47,5 +46,3 @@ export class AlertsPage extends BasePage {
     await dialog.accept(input);
   }
 }
-
-

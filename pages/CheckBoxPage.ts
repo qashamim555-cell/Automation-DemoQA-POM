@@ -1,13 +1,12 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class CheckBoxPage extends BasePage {
   // Locators
   private homeCheckbox: Locator;
   private resultText: Locator;
 
-  readonly url = URLS.CHECKBOX;
+  readonly url = 'https://demoqa.com/checkbox';
 
   constructor(page: Page) {
     super(page);
@@ -28,5 +27,3 @@ export class CheckBoxPage extends BasePage {
     await expect(this.resultText).toContainText(text);
   }
 }
-
-

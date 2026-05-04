@@ -1,9 +1,8 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class LinksPage extends BasePage {
-  readonly url = URLS.LINKS;
+  readonly url = 'https://demoqa.com/links';
 
   constructor(page: Page) {
     super(page);
@@ -29,5 +28,3 @@ export class LinksPage extends BasePage {
     await this.page.getByRole('link', { name }).click();
   }
 }
-
-

@@ -1,9 +1,8 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class MenusPage extends BasePage {
-  readonly url = URLS.MENUS;
+  readonly url = 'https://demoqa.com/menu';
 
   constructor(page: Page) {
     super(page);
@@ -37,6 +36,3 @@ export class MenusPage extends BasePage {
     await expect(this.page.getByText('Sub Sub Item 1')).toBeVisible();
   }
 }
-
-
-

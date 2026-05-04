@@ -1,6 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class ModalDialogsPage extends BasePage {
   // Locators
@@ -10,7 +9,7 @@ export class ModalDialogsPage extends BasePage {
   private closeLargeModalBtn: Locator;
   private modalContent: Locator;
 
-  readonly url = URLS.MODAL_DIALOGS;
+  readonly url = 'https://demoqa.com/modal-dialogs';
 
   constructor(page: Page) {
     super(page);
@@ -57,6 +56,3 @@ export class ModalDialogsPage extends BasePage {
     await this.closeLargeModalBtn.click();
   }
 }
-
-
-

@@ -1,6 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class BrowserWindowPage extends BasePage {
   // Locators
@@ -9,7 +8,7 @@ export class BrowserWindowPage extends BasePage {
   private messageWindowButton: Locator;
   private sampleHeading: Locator;
 
-  readonly url = URLS.BROWSER_WINDOW;
+  readonly url = 'https://demoqa.com/browser-windows';
 
   constructor(page: Page) {
     super(page);
@@ -54,6 +53,3 @@ export class BrowserWindowPage extends BasePage {
     await expect(newPage.locator('#sampleHeading')).toHaveText('This is a sample page');
   }
 }
-
-
-

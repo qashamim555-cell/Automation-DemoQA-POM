@@ -1,13 +1,12 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class AutoCompletePage extends BasePage {
   // Locators
   private multiInput: Locator;
   private autocompleteLabels: Locator;
 
-  readonly url = URLS.AUTO_COMPLETE;
+  readonly url = 'https://demoqa.com/auto-complete';
 
   constructor(page: Page) {
     super(page);
@@ -29,6 +28,3 @@ export class AutoCompletePage extends BasePage {
     await expect(this.autocompleteLabels).toHaveCount(count);
   }
 }
-
-
-

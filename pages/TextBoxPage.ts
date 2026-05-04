@@ -1,6 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class TextBoxPage extends BasePage {
   // Locators
@@ -12,7 +11,7 @@ export class TextBoxPage extends BasePage {
   private nameOutput: Locator;
   private emailOutput: Locator;
 
-  readonly url = URLS.TEXT_BOX;
+  readonly url = 'https://demoqa.com/text-box';
 
   constructor(page: Page) {
     super(page);
@@ -58,5 +57,3 @@ export class TextBoxPage extends BasePage {
     await expect(this.emailOutput).toContainText(email);
   }
 }
-
-

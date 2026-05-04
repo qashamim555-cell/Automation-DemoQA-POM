@@ -1,6 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class RadioButtonPage extends BasePage {
   // Locators
@@ -8,7 +7,7 @@ export class RadioButtonPage extends BasePage {
   private impressiveRadio: Locator;
   private resultText: Locator;
 
-  readonly url = URLS.RADIO_BUTTON;
+  readonly url = 'https://demoqa.com/radio-button';
 
   constructor(page: Page) {
     super(page);
@@ -33,6 +32,3 @@ export class RadioButtonPage extends BasePage {
     await expect(this.resultText).toHaveText(option);
   }
 }
-
-
-

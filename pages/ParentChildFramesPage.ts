@@ -1,9 +1,8 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class ParentChildFramesPage extends BasePage {
-  readonly url = URLS.NESTED_FRAMES;
+  readonly url = 'https://demoqa.com/nestedframes';
 
   constructor(page: Page) {
     super(page);
@@ -24,6 +23,3 @@ export class ParentChildFramesPage extends BasePage {
     await expect(childFrame.locator('p')).toHaveText('Child Iframe');
   }
 }
-
-
-

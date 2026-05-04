@@ -1,6 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class TabsPage extends BasePage {
   // Locators
@@ -11,7 +10,7 @@ export class TabsPage extends BasePage {
   private originTabPane: Locator;
   private useTabPane: Locator;
 
-  readonly url = URLS.TABS;
+  readonly url = 'https://demoqa.com/tabs';
 
   constructor(page: Page) {
     super(page);
@@ -47,6 +46,3 @@ export class TabsPage extends BasePage {
     await expect(this.useTabPane).toContainText('It is a long established fact');
   }
 }
-
-
-

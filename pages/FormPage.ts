@@ -1,6 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class FormPage extends BasePage {
   // Locators - Basic Info
@@ -35,7 +34,7 @@ export class FormPage extends BasePage {
   private submitBtn: Locator;
   private modalDialog: Locator;
 
-  readonly url = URLS.FORM;
+  readonly url = 'https://demoqa.com/automation-practice-form';
 
   constructor(page: Page) {
     super(page);
@@ -182,5 +181,3 @@ export class FormPage extends BasePage {
     await expect(this.page.getByText(mobile)).toBeVisible();
   }
 }
-
-

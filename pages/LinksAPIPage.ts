@@ -1,9 +1,8 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class LinksAPIPage extends BasePage {
-  readonly url = URLS.LINKS_API;
+  readonly url = 'https://demoqa.com/links';
 
   constructor(page: Page) {
     super(page);
@@ -21,5 +20,3 @@ export class LinksAPIPage extends BasePage {
     await expect(this.page.locator('#linkResponse')).toContainText(code);
   }
 }
-
-

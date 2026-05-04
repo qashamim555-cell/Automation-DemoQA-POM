@@ -1,6 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class UploadDownloadPage extends BasePage {
   // Locators
@@ -8,7 +7,7 @@ export class UploadDownloadPage extends BasePage {
   private uploadedFilePath: Locator;
   private downloadBtn: Locator;
 
-  readonly url = URLS.UPLOAD_DOWNLOAD;
+  readonly url = 'https://demoqa.com/upload-download';
 
   constructor(page: Page) {
     super(page);
@@ -39,6 +38,3 @@ export class UploadDownloadPage extends BasePage {
     expect(download.suggestedFilename()).toContain('.');
   }
 }
-
-
-

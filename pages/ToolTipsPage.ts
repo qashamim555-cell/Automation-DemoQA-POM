@@ -1,6 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class ToolTipsPage extends BasePage {
   // Locators
@@ -8,7 +7,7 @@ export class ToolTipsPage extends BasePage {
   private textFieldToolTip: Locator;
   private tooltipInner: Locator;
 
-  readonly url = URLS.TOOL_TIPS;
+  readonly url = 'https://demoqa.com/tool-tips';
 
   constructor(page: Page) {
     super(page);
@@ -49,6 +48,3 @@ export class ToolTipsPage extends BasePage {
     await expect(tooltip).toHaveText('You hovered over the text field');
   }
 }
-
-
-

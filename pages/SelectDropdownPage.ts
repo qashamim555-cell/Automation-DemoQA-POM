@@ -1,6 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class SelectDropdownPage extends BasePage {
   // Locators
@@ -9,7 +8,7 @@ export class SelectDropdownPage extends BasePage {
   private oldSelectMenu: Locator;
   private multiInput: Locator;
 
-  readonly url = URLS.SELECT_DROPDOWN;
+  readonly url = 'https://demoqa.com/select-menu';
 
   constructor(page: Page) {
     super(page);
@@ -47,6 +46,3 @@ export class SelectDropdownPage extends BasePage {
     await expect(this.page.locator('text=' + value).last()).toBeVisible();
   }
 }
-
-
-

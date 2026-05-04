@@ -30,4 +30,5 @@ test('open links in new tab', async ({ page }) => {
   await expect(newPage2).toHaveURL('https://demoqa.com/');
 
   
+
 });

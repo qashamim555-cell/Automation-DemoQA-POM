@@ -1,13 +1,13 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class ProgressBarPage extends BasePage {
+  // Locators
   private startBtn: Locator;
   private resetBtn: Locator;
   private progressBar: Locator;
 
-  readonly url = URLS.PROGRESS_BAR;
+  readonly url = 'https://demoqa.com/progress-bar';
 
   constructor(page: Page) {
     super(page);
@@ -25,16 +25,16 @@ export class ProgressBarPage extends BasePage {
   }
 
   async verifyProgressComplete(): Promise<void> {
-    await expect(this.progressBar).toHaveAttribute('aria-valuenow', '100', { timeout: 20000 });
+    await expect(this.progressBar).toHaveAttribute('aria-valuenow', '100', { timeout: 15000 });
+    await expect(this.progressBar).toHaveText('100%');
   }
 
   async clickReset(): Promise<void> {
-    await this.resetBtn.waitFor({ state: 'visible' });
     await this.resetBtn.click();
   }
 
   async verifyProgressReset(): Promise<void> {
-    // wait until reset fully applied
-    await expect(this.progressBar).toHaveAttribute('aria-valuenow', '0', { timeout: 5000 });
+    await expect(this.progressBar).toHaveAttribute('aria-valuenow', '0');
+    await expect(this.progressBar).toHaveText('0%');
   }
 }

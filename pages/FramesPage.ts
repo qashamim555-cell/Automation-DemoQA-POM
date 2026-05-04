@@ -1,9 +1,8 @@
 import { Locator, Page, expect } from '@playwright/test';
-import { BasePage } from '../base/BasePage';
-import { URLS } from '../constants/urls';
+import { BasePage } from './BasePage';
 
 export class FramesPage extends BasePage {
-  readonly url = URLS.FRAMES;
+  readonly url = 'https://demoqa.com/frames';
 
   constructor(page: Page) {
     super(page);
@@ -23,6 +22,3 @@ export class FramesPage extends BasePage {
     await expect(frame2.locator('#sampleHeading')).toHaveText('This is a sample page');
   }
 }
-
-
-
